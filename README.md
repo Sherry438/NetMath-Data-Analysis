@@ -17,7 +17,7 @@ Data analyst intern, August 20 to December 18, 2026. I produced this repository 
 | `05_mentor_and_students'_success` | GPA and withdraw rate by mentor                                                        | AY 2018-19 to 2025-26 |
 | `06_grade_distribution_by_course` | Letter-grade distribution by course                                                    | Summer 2020-2022; AY 2023-24 to 2025-26 |
 
-`src/mongo_connect.py` opens the database connection, `src/location.py` cleans the address fields, `src/grades.py` holds the letter-grade to GPA scale, and `figures/` holds exported charts by notebook number.
+`src/mongo_connect.py` opens the database connection, `src/location.py` cleans the address fields, `src/grades.py` holds the letter-grade scales (GPA values, A range, D/F range) and the final-grade matching used in notebook 06, `src/terms.py` converts term codes to academic years (notebooks 03, 05 and 06), and `figures/` holds exported charts by notebook number.
 
 ## Data and methods
 
