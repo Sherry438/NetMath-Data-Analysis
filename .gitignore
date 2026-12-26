@@ -1,7 +1,6 @@
 # data files (keep folder structure, ignore actual data)
 data/raw/*
 data/processed/*
-!data/raw/.gitkeep
 !data/processed/.gitkeep
 
 # jupyter

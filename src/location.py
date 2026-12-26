@@ -23,10 +23,7 @@ def extract_address_field(addr, field):
 
 
 def add_location_columns(df):
-    """Flatten students.address / students.location into street/city/state/zip/country/formatted_location.
-
-    Same logic as 02_location_and_grades.ipynb section 2.
-    """
+    """Flatten students.address / students.location into street/city/state/zip/country/formatted_location."""
     df = df.copy()
     for field in ["street", "city", "state", "zip"]:
         df[field] = df["address"].apply(lambda a: extract_address_field(a, field))
@@ -67,7 +64,7 @@ FORMATTED_COUNTRY_ALIASES = {
 
 
 def parse_formatted_location(s):
-    """Parse a geocoded address string like '314 E White St #304, Champaign, IL 61820, USA'.
+    """Parse a geocoded address string like '123 Main St #4, Springfield, IL 62701, USA'.
 
     Returns a dict with whichever of city/state/zip/country could be read; {} if nothing.
     Non-US strings only give `country`.

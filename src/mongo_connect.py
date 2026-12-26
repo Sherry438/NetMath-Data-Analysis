@@ -1,13 +1,11 @@
-"""
-连接 NetMath MongoDB（通过已建立的 SSH tunnel）。
+"""Connect to the NetMath MongoDB through an SSH tunnel that is already open.
 
-前提：SSH tunnel 已经在本地开着，把远端 MongoDB 转发到本地端口：
-    127.0.0.1:27019  ->  SSH tunnel  ->  NetMath MongoDB
+    127.0.0.1:27019 -> SSH tunnel -> NetMath MongoDB
 
-用法：
+Requires authorized access; credentials are read from .env.
+
     from src.mongo_connect import get_db
     db = get_db()
-    db.list_collection_names()
 """
 
 import os
@@ -35,12 +33,13 @@ def get_client() -> MongoClient:
     else:
         uri = f"mongodb://{host}:{port}/"
 
-    return MongoClient(uri, serverSelectionTimeoutMS=5000)
+    # A large download can fill the tunnel, so allow new connections time to get through.
+    return MongoClient(uri, serverSelectionTimeoutMS=30000)
 
 
-def get_db(db_name: str | None = None) -> Database:
-    client = get_client()
-    return client[db_name or os.getenv("MONGO_DB", "nexus")]
+def get_db() -> Database:
+    """Return the project database. Connects lazily: a closed tunnel only fails on the first query."""
+    return get_client()[os.getenv("MONGO_DB", "nexus")]
 
 
 if __name__ == "__main__":
